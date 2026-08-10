@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Agustín Martínez — Motion Designer & Content Creator</title>
+<meta name="description" content="Portafolio de Agustín Martínez. Motion Designer y creador de contenido en Guadalajara: motion graphics, formatos cortos y campañas end-to-end." />
+<meta name="theme-color" content="#0F0F0F" />
+
+<meta property="og:title" content="Agustín Martínez — Motion Designer & Content Creator" />
+<meta property="og:description" content="Motion graphics, formatos cortos y campañas end-to-end." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="./img/og-image.jpg" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: { ink:'#0F0F0F', coal:'#161616', accent:'#F25922', accentSoft:'#FF7A45' },
+        fontFamily: {
+          display: ['Syne','sans-serif'],
+          sans:    ['Inter','system-ui','sans-serif'],
+          mono:    ['"JetBrains Mono"','ui-monospace','monospace']
+        },
+        letterSpacing: { tightest:'-0.045em' }
+      }
+    }
+  }
+</script>
+
+<style>
+  html { -webkit-font-smoothing: antialiased; }
+  body { background-color:#0F0F0F; }
+
+  .grain::before{
+    content:""; position:fixed; inset:0; z-index:60; pointer-events:none; opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
+  .reveal.is-in{ opacity:1; transform:none; }
+
+  :focus-visible{ outline:2px solid #F25922; outline-offset:3px; border-radius:9999px; }
+
+  ::-webkit-scrollbar{ width:10px; }
+  ::-webkit-scrollbar-track{ background:#0F0F0F; }
+  ::-webkit-scrollbar-thumb{ background:#2a2a2a; border-radius:9999px; }
+  ::-webkit-scrollbar-thumb:hover{ background:#F25922; }
+  ::selection{ background:#F25922; color:#0F0F0F; }
+
+  .btn-line{
+    display:inline-flex; align-items:center; gap:.75rem;
+    padding:1rem 2rem; border-radius:9999px;
+    border:1px solid rgba(255,255,255,.85); color:#fff;
+    font-size:15px; font-weight:500; line-height:1;
+    transition:border-color .25s ease, background-color .25s ease, color .25s ease;
+  }
+  .btn-line svg{ transition:transform .25s ease; }
+  .btn-line:hover{ border-color:#F25922; color:#fff; }
+  .btn-line:hover svg{ transform:translate(2px,-2px); }
+  .btn-line:active{ background-color:#F25922; border-color:#F25922; color:#0F0F0F; }
+
+  .hero-name{ font-size:clamp(3rem, 12vw, 11rem); line-height:.86; }
+  .hero-kicker{ font-size:clamp(1.5rem, 4.5vw, 3.25rem); line-height:1; }
+  .sec-title{ font-size:clamp(2.75rem, 8vw, 6.5rem); line-height:.9; }
+
+  /* Menú superior */
+  .nav-link{ color:#a1a1aa; transition:color .25s ease; }
+  .nav-link:hover{ color:#fff; }
+  .nav-link:active{ color:#F25922; }
+
+  #navPill{ display:none; }
+  #menuBtn{ display:inline-flex; }
+  @media (min-width:768px){
+    #navPill{ display:flex; }
+    #menuBtn{ display:none; }
+    header.is-scrolled #navPill{ display:none; }
+    header.is-scrolled #menuBtn{ display:inline-flex; }
+  }
+
+  #menuBtn span{ display:block; width:18px; height:1.5px; background:currentColor; border-radius:2px;
+                 transition:transform .3s cubic-bezier(.16,1,.3,1), opacity .2s ease; }
+  #menuBtn.is-open span:nth-child(1){ transform:translateY(5.5px) rotate(45deg); }
+  #menuBtn.is-open span:nth-child(2){ opacity:0; }
+  #menuBtn.is-open span:nth-child(3){ transform:translateY(-5.5px) rotate(-45deg); }
+
+  #menuPanel{ opacity:0; transform:translateY(-8px); pointer-events:none;
+              transition:opacity .3s ease, transform .3s cubic-bezier(.16,1,.3,1); }
+  #menuPanel.is-open{ opacity:1; transform:none; pointer-events:auto; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .reveal{ opacity:1 !important; transform:none !important; transition:none !important; }
+    *{ animation:none !important; }
+  }
+</style>
+</head>
+
+<body class="grain bg-ink font-sans text-zinc-200 antialiased">
+
+<!-- ══════════ NAV ══════════ -->
+<header id="siteHeader" class="fixed inset-x-0 top-0 z-50">
+  <div class="mx-auto flex max-w-[1400px] items-start justify-between px-6 py-5 md:px-12">
+    <a href="#top" class="font-display text-sm font-extrabold tracking-tightest text-white">AM<span class="text-accent">.</span></a>
+
+    <nav id="navPill" class="items-center gap-7 rounded-full border border-white/10 bg-white/[.04] px-7 py-3 text-[13px] font-medium backdrop-blur-xl">
+      <a href="#motion"    class="nav-link">MG</a>
+      <a href="#shorts"    class="nav-link" data-i18n="nav.shorts">Formatos Cortos</a>
+      <a href="#campaigns" class="nav-link" data-i18n="nav.campaigns">Campañas</a>
+      <a href="#contact"   class="nav-link" data-i18n="nav.contact">Contacto</a>
+    </nav>
+
+    <div class="relative flex flex-col items-end gap-3">
+      <button id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Menú"
+              class="flex-col justify-center gap-[4px] rounded-full border border-white/15 bg-white/[.04] px-4 py-3 text-zinc-300 backdrop-blur-xl transition-colors hover:border-accent hover:text-white">
+        <span></span><span></span><span></span>
+      </button>
+
+      <button type="button" data-lang-toggle
+              class="rounded-full border border-white/15 bg-white/[.04] px-5 py-2.5 font-mono text-[11px] uppercase tracking-[.18em] text-zinc-300 backdrop-blur-xl transition-colors hover:border-accent hover:text-white">
+        <span data-lang-label>EN</span>
+      </button>
+
+      <nav id="menuPanel" class="absolute right-0 top-full mt-3 flex w-56 flex-col gap-4 rounded-3xl border border-white/10 bg-ink/90 px-7 py-6 text-[14px] font-medium backdrop-blur-xl">
+        <a href="#motion"    class="nav-link">MG</a>
+        <a href="#shorts"    class="nav-link" data-i18n="nav.shorts">Formatos Cortos</a>
+        <a href="#campaigns" class="nav-link" data-i18n="nav.campaigns">Campañas</a>
+        <a href="#contact"   class="nav-link" data-i18n="nav.contact">Contacto</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="top" class="relative overflow-hidden px-6 pb-24 pt-36 md:px-12 md:pb-40 md:pt-52">
+  <div aria-hidden="true" class="pointer-events-none absolute -right-40 -top-40 h-[38rem] w-[38rem] rounded-full bg-accent/20 blur-[140px]"></div>
+
+  <div class="relative mx-auto max-w-[1400px]">
+
+    <p class="reveal hero-kicker font-display font-bold tracking-tightest text-zinc-500" data-i18n="hero.kicker">Portafolio</p>
+
+    <h1 class="reveal hero-name mt-2 font-display font-extrabold tracking-tightest text-white">
+      Agustín<br /><span class="text-white">Martínez</span>
+    </h1>
+
+    <p class="reveal mt-8 font-display text-2xl font-bold tracking-tight text-accent md:text-4xl" data-i18n="hero.role">
+      Motion Designer y Content Creator
+    </p>
+
+    <p class="reveal mt-4 font-mono text-[12px] uppercase tracking-[.22em] text-zinc-500 md:text-[13px]" data-i18n="hero.loc">
+      Guadalajara | Híbrido/Remoto
+    </p>
+
+    <div class="reveal mt-14 grid items-center gap-10 border-t border-white/10 pt-12 md:mt-20 md:grid-cols-12 md:gap-16">
+      <figure class="md:col-span-4">
+        <div class="relative aspect-square w-48 overflow-hidden rounded-3xl border border-white/10 bg-coal sm:w-64 md:w-full">
+          <img src="./img/FOTO_PERFIL.webp" alt="Retrato de Agustín Martínez" class="h-full w-full object-cover" />
+        </div>
+      </figure>
+
+      <div class="md:col-span-7 md:col-start-6">
+        <p class="max-w-2xl text-lg leading-relaxed text-zinc-400 md:text-xl" data-i18n="hero.bio">
+          Motion Designer y creador de contenido con 3+ años en campañas end-to-end —foto, video, motion, edición— para marcas B2B y consumo. +14K seguidores gestionados · IA generativa integrada.
+        </p>
+
+        <div class="mt-10 flex flex-wrap items-center gap-4">
+          <a href="#motion"
+             class="group inline-flex items-center gap-3 rounded-full bg-accent px-8 py-4 text-[15px] font-semibold text-ink transition-all duration-300 hover:bg-accentSoft hover:shadow-[0_0_50px_-8px_rgba(242,89,34,.75)]">
+            <span data-i18n="hero.cta">Ver Proyectos</span>
+            <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+
+          <button type="button" data-lang-toggle
+                  class="inline-flex items-center gap-3 rounded-full border border-white/15 px-8 py-4 text-[15px] font-medium text-zinc-200 transition-colors duration-300 hover:border-accent hover:text-white">
+            <svg class="h-4 w-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg>
+            <span data-i18n="hero.lang">Switch to English</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ MOTION GRAPHICS ══════════ -->
+<section id="motion" class="px-6 py-24 md:px-12 md:py-36">
+  <div class="mx-auto max-w-[1400px]">
+
+    <div class="reveal mb-24 border-b border-white/10 pb-10">
+      <p class="mb-5 font-mono text-[11px] uppercase tracking-[.25em] text-accent">01</p>
+      <h2 class="sec-title font-display font-extrabold tracking-tightest text-white">Motion<br />Graphics</h2>
+    </div>
+
+    <!-- ── Proyecto: Valla Móvil ── -->
+    <article class="mb-28 md:mb-36">
+      <div class="reveal mb-10 grid gap-8 md:grid-cols-12 md:gap-16">
+        <h3 class="font-display text-3xl font-extrabold tracking-tight text-white md:col-span-5 md:text-5xl" data-i18n="p1.title">Valla Móvil</h3>
+        <p class="text-[17px] leading-relaxed text-zinc-400 md:col-span-7" data-i18n="p1.desc">
+          Para este proyecto el reto principal era llamar la atención de cualquier persona en tan solo un par de segundos o, por el contrario, lograr que las personas recordaran a la marca. La resolución fue crear animaciones con un gran flujo de movimiento, sonidos que las acompañaran y voz en off, logrando de esta manera una animación dinámica, fácil de recordar y visualmente llamativa.
+        </p>
+      </div>
+
+      <div class="grid gap-8 md:grid-cols-2 md:gap-10">
+        <div class="reveal group">
+          <div class="relative aspect-video overflow-hidden rounded-3xl border border-white/10 bg-coal transition-colors duration-300 group-hover:border-accent/60">
+            <iframe data-src="https://player.vimeo.com/video/1214721649?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" class="absolute inset-0 h-full w-full" title="Valla Móvil | Campaña Back To" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write" allowfullscreen></iframe>
+          </div>
+          <div class="mt-5 flex items-baseline justify-between gap-4">
+            <h4 class="font-display text-lg font-bold text-white" data-i18n="v.mg1">Valla Móvil | Campaña Back To</h4>
+            <span class="font-mono text-[11px] text-zinc-600">MG.01</span>
+          </div>
+        </div>
+
+        <div class="reveal group">
+          <div class="relative aspect-video overflow-hidden rounded-3xl border border-white/10 bg-coal transition-colors duration-300 group-hover:border-accent/60">
+            <iframe data-src="https://player.vimeo.com/video/1214725151?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" class="absolute inset-0 h-full w-full" title="Valla Móvil | Campaña Futbolera" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write" allowfullscreen></iframe>
+          </div>
+          <div class="mt-5 flex items-baseline justify-between gap-4">
+            <h4 class="font-display text-lg font-bold text-white" data-i18n="v.mg2">Valla Móvil | Campaña Futbolera</h4>
+            <span class="font-mono text-[11px] text-zinc-600">MG.02</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── Proyectos verticales: descripción arriba, animación abajo ── -->
+    <div class="border-t border-white/10 pt-16 md:pt-20">
+      <div class="grid gap-x-10 gap-y-6 md:grid-cols-3 lg:gap-x-14">
+
+        <!-- Día de Muertos -->
+        <div class="reveal order-[1] md:order-[1] md:flex md:h-full md:flex-col md:justify-end">
+          <h3 class="font-display text-2xl font-extrabold tracking-tight text-white lg:text-3xl" data-i18n="p2.title">Día de Muertos</h3>
+          <p class="mt-4 text-[15px] leading-relaxed text-zinc-400 lg:text-base" data-i18n="p2.desc">
+            Creé una animación que usamos dentro de redes sociales como micro comerciales pautados, donde la finalidad era estar acorde con la temporalidad, buscando un público que quisiera cambiar su silla de oficina desgastada por una nueva. La resolución: una animación sencilla y fluida, creada usando software tradicional junto con inteligencia artificial.
+          </p>
+        </div>
+
+        <article class="reveal group order-[2] mb-10 md:order-[4] md:mb-0 md:mt-8">
+          <div class="relative aspect-[9/16] overflow-hidden rounded-3xl border border-white/10 bg-coal transition-colors duration-300 group-hover:border-accent/60">
+            <iframe data-src="https://player.vimeo.com/video/1214723717?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" class="absolute inset-0 h-full w-full" title="Micro Comercial | Día de Muertos" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write" allowfullscreen></iframe>
+          </div>
+          <div class="mt-4 flex items-baseline justify-between gap-4">
+            <h4 class="font-mono text-[11px] uppercase tracking-[.14em] text-zinc-500" data-i18n="v.mg3">Micro Comercial | Día de Muertos</h4>
+            <span class="font-mono text-[11px] text-zinc-600">MG.03</span>
+          </div>
+        </article>
+
+        <!-- Comprar en Remate es más fácil de lo que crees -->
+        <div class="reveal order-[3] md:order-[2] md:flex md:h-full md:flex-col md:justify-end">
+          <h3 class="font-display text-2xl font-extrabold tracking-tight text-white lg:text-3xl" data-i18n="p3.title">Comprar en Remate</h3>
+          <p class="mt-4 text-[15px] leading-relaxed text-zinc-400 lg:text-base" data-i18n="p3.desc">
+            Creé una animación donde el mensaje debía ser claro y fácil de seguir, ya que la finalidad era guiar a las personas en su proceso de compra dentro de la página web, visto desde una pantalla de celular. La resolución: una animación visualmente atractiva, fácil de entender y sin elementos que distraigan o entorpezcan el mensaje principal.
+          </p>
+        </div>
+
+        <article class="reveal group order-[4] mb-10 md:order-[5] md:mb-0 md:mt-8">
+          <div class="relative aspect-[9/16] overflow-hidden rounded-3xl border border-white/10 bg-coal transition-colors duration-300 group-hover:border-accent/60">
+            <iframe data-src="https://player.vimeo.com/video/1214724419?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" class="absolute inset-0 h-full w-full" title="Animación | Cómo comprar en Remate" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write" allowfullscreen></iframe>
+          </div>
+          <div class="mt-4 flex items-baseline justify-between gap-4">
+            <h4 class="font-mono text-[11px] uppercase tracking-[.14em] text-zinc-500" data-i18n="v.mg4">Animación | Cómo comprar en Remate</h4>
+            <span class="font-mono text-[11px] text-zinc-600">MG.04</span>
+          </div>
+        </article>
+
+        <!-- Sillas Nuevas -->
+        <div class="reveal order-[5] md:order-[3] md:flex md:h-full md:flex-col md:justify-end">
+          <h3 class="font-display text-2xl font-extrabold tracking-tight text-white lg:text-3xl" data-i18n="p4.title">Sillas Nuevas</h3>
+          <p class="mt-4 text-[15px] leading-relaxed text-zinc-400 lg:text-base" data-i18n="p4.desc">
+            Creé esta animación donde el foco de toda la composición eran las sillas, buscando que estas tuvieran un movimiento fluido y constante.
+          </p>
+        </div>
+
+        <article class="reveal group order-[6] mb-10 md:order-[6] md:mb-0 md:mt-8">
+          <div class="relative aspect-[9/16] overflow-hidden rounded-3xl border border-white/10 bg-coal transition-colors duration-300 group-hover:border-accent/60">
+            <iframe data-src="https://player.vimeo.com/video/1214724107?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" class="absolute inset-0 h-full w-full" title="Animación | Sillas Nuevas" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write" allowfullscreen></iframe>
+          </div>
+          <div class="mt-4 flex items-baseline justify-between gap-4">
+            <h4 class="font-mono text-[11px] uppercase tracking-[.14em] text-zinc-500" data-i18n="v.mg5">Animación | Sillas Nuevas</h4>
+            <span class="font-mono text-[11px] text-zinc-600">MG.05</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FORMATOS CORTOS ══════════ -->
+<section id="shorts" class="px-6 py-24 md:px-12 md:py-36">
+  <div class="mx-auto max-w-[1400px]">
+
+    <div class="reveal mb-24 border-b border-white/10 pb-10">
+      <p class="mb-5 font-mono text-[11px] uppercase tracking-[.25em] text-accent">02</p>
+      <h2 class="sec-title font-display font-extrabold tracking-tightest text-white" data-i18n="shorts.title">Formatos<br />Cortos</h2>
+    </div>
+
+    <!-- ── TikToks ── -->
+    <div class="reveal mb-10 grid gap-8 md:grid-cols-12 md:gap-16">
+      <div class="md:col-span-5">
+        <div class="flex items-center gap-5">
+          <h3 class="font-display text-2xl font-bold uppercase tracking-[.1em] text-white md:text-3xl">TikToks</h3>
+          <span class="h-px flex-1 bg-white/10 md:hidden"></span>
+          <span class="font-mono text-[11px] text-zinc-600">04</span>
+        </div>
+      </div>
+      <p class="text-[17px] leading-relaxed text-zinc-400 md:col-span-7" data-i18n="tt.desc">
+        Seleccioné estos TikToks porque son una actividad que ejecuto mes con mes, participando en la idea, la grabación y la edición. Pueden estar hechos 100% con recursos reales o, como es el caso de «Goles de Remate», 100% con IA.
+      </p>
+    </div>
+
+    <div class="mb-28 grid grid-cols-2 gap-5 md:mb-36 md:grid-cols-4 md:gap-8">
+      <div class="reveal group">
+        <div class="relative aspect-[9/16] overflow-hidden rounded-3xl border border-white/10 bg-coal transition-colors duration-300 group-hover:border-accent/60">
+          <iframe data-src="https://player.vimeo.com/video/1214727535?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" class="absolute inset-0 h-full w-full" title="REMATE_TIKTOK_1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write" allowfullscreen></iframe>
+        </div>
+        <div class="mt-4 flex items-baseline justify-between gap-3">
+          <h4 class="font-display text-sm font-bold text-white md:text-base">REMATE_TIKTOK_1</h4>
+          <span class="font-mono text-[10px] text-zinc-600">TT.01</span>
+        </div>
+      </div>
+
+      <div class="reveal group">
+        <div class="relative aspect-[9/16] overflow-hidden rounded-3xl border border-white/10 bg-coal transition-colors duration-300 group-hover:border-accent/60">
+          <iframe data-src="https://player.vimeo.com/video/1214727243?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" class="absolute inset-0 h-full w-full" title="REMATE_TIKTOK_2" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write" allowfullscreen></iframe>
+        </div>
+        <div class="mt-4 flex items-baseline justify-between gap-3">
+          <h4 class="font-display text-sm font-bold text-white md:text-base">REMATE_TIKTOK_2</h4>
+          <span class="font-mono text-[10px] text-zinc-600">TT.02</span>
+        </div>
+      </div>
+
+      <div class="reveal group">
+        <div class="relative aspect-[9/16] overflow-hidden rounded-3xl border border-white/10 bg-coal transition-colors duration-300 group-hover:border-accent/60">
+          <iframe data-src="https://player.vimeo.com/video/1214727050?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" class="absolute inset-0 h-full w-full" title="REMATE_TIKTOK_3" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write" allowfullscreen></iframe>
+        </div>
+        <div class="mt-4 flex items-baseline justify-between gap-3">
+          <h4 class="font-display text-sm font-bold text-white md:text-base">REMATE_TIKTOK_3</h4>
+          <span class="font-mono text-[10px] text-zinc-600">TT.03</span>
+        </div>
+      </div>
+
+      <div class="reveal group">
+        <div class="relative aspect-[9/16] overflow-hidden rounded-3xl border border-white/10 bg-coal transition-colors duration-300 group-hover:border-accent/60">
+          <iframe data-src="https://player.vimeo.com/video/1214727611?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" class="absolute inset-0 h-full w-full" title="Goles de Remate" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write" allowfullscreen></iframe>
+        </div>
+        <div class="mt-4 flex items-baseline justify-between gap-3">
+          <h4 class="font-display text-sm font-bold text-white md:text-base">GOLES DE REMATE</h4>
+          <span class="font-mono text-[10px] text-zinc-600">TT.04</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Reels ── -->
+    <div class="reveal mb-10 grid gap-8 border-t border-white/10 pt-16 md:grid-cols-12 md:gap-16 md:pt-20">
+      <div class="md:col-span-5">
+        <div class="flex items-center gap-5">
+          <h3 class="font-display text-2xl font-bold uppercase tracking-[.1em] text-white md:text-3xl">Reels</h3>
+          <span class="h-px flex-1 bg-white/10 md:hidden"></span>
+          <span class="font-mono text-[11px] text-zinc-600">04</span>
+        </div>
+      </div>
+      <p class="text-[17px] leading-relaxed text-zinc-400 md:col-span-7" data-i18n="rl.desc">
+        Seleccioné estos reels porque son actividades más específicas o de procesos un poco más largos. Los dos primeros fueron grabados y editados a lo largo de los días del evento «Expo Mueble 2026», que se realiza en Guadalajara. Los otros dos son proyectos que se piden con un enfoque más hacia ventas.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 gap-5 md:grid-cols-4 md:gap-8">
+      <div class="reveal group">
+        <div class="relative aspect-[9/16] overflow-hidden rounded-3xl border border-white/10 bg-coal transition-colors duration-300 group-hover:border-accent/60">
+          <iframe data-src="https://player.vimeo.com/video/1214725847?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" class="absolute inset-0 h-full w-full" title="Recap Expo Mueble 2026" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write" allowfullscreen></iframe>
+        </div>
+        <div class="mt-4 flex items-baseline justify-between gap-3">
+          <h4 class="font-display text-sm font-bold text-white md:text-base" data-i18n="v.rl1">Recap Expo Mueble 2026</h4>
+          <span class="font-mono text-[10px] text-zinc-600">RL.01</span>
+        </div>
+      </div>
+
+      <div class="reveal group">
+        <div class="relative aspect-[9/16] overflow-hidden rounded-3xl border border-white/10 bg-coal transition-colors duration-300 group-hover:border-accent/60">
+          <iframe data-src="https://player.vimeo.com/video/1214725846?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" class="absolute inset-0 h-full w-full" title="Reel Expo Mueble 2026" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write" allowfullscreen></iframe>
+        </div>
+        <div class="mt-4 flex items-baseline justify-between gap-3">
+          <h4 class="font-display text-sm font-bold text-white md:text-base" data-i18n="v.rl2">Reel Expo Mueble 2026</h4>
+          <span class="font-mono text-[10px] text-zinc-600">RL.02</span>
+        </div>
+      </div>
+
+      <div class="reveal group">
+        <div class="relative aspect-[9/16] overflow-hidden rounded-3xl border border-white/10 bg-coal transition-colors duration-300 group-hover:border-accent/60">
+          <iframe data-src="https://player.vimeo.com/video/1214726859?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" class="absolute inset-0 h-full w-full" title="REEL_OFIPLAN_1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write" allowfullscreen></iframe>
+        </div>
+        <div class="mt-4 flex items-baseline justify-between gap-3">
+          <h4 class="font-display text-sm font-bold text-white md:text-base">REEL_OFIPLAN_1</h4>
+          <span class="font-mono text-[10px] text-zinc-600">RL.03</span>
+        </div>
+      </div>
+
+      <div class="reveal group">
+        <div class="relative aspect-[9/16] overflow-hidden rounded-3xl border border-white/10 bg-coal transition-colors duration-300 group-hover:border-accent/60">
+          <iframe data-src="https://player.vimeo.com/video/1214725848?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" class="absolute inset-0 h-full w-full" title="REEL_OFIPLAN_2" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write" allowfullscreen></iframe>
+        </div>
+        <div class="mt-4 flex items-baseline justify-between gap-3">
+          <h4 class="font-display text-sm font-bold text-white md:text-base">REEL_OFIPLAN_2</h4>
+          <span class="font-mono text-[10px] text-zinc-600">RL.04</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CAMPAÑAS INTEGRALES ══════════ -->
+<section id="campaigns" class="px-6 py-24 md:px-12 md:py-36">
+  <div class="mx-auto max-w-[1400px]">
+
+    <div class="reveal mb-10 border-b border-white/10 pb-10">
+      <p class="mb-5 font-mono text-[11px] uppercase tracking-[.25em] text-accent">03</p>
+      <h2 class="sec-title font-display font-extrabold tracking-tightest text-white" data-i18n="camp.title">Campañas<br />Integrales</h2>
+    </div>
+
+    <div class="reveal mb-24 grid md:grid-cols-12">
+      <p class="text-[17px] leading-relaxed text-zinc-400 md:col-span-7 md:col-start-6" data-i18n="camp.desc">
+        Gracias a que la marca lo permite, siempre buscamos que las campañas cobren vida con una temporalidad festiva o un trend del momento, y que lo que más sobresalga sean los productos que se quieren mostrar, logrando de esta manera piezas que transmiten lo que es la marca de una manera única.
+      </p>
+    </div>
+
+    <!-- ── Campaña Futbolera ── -->
+    <div class="mb-28 md:mb-36">
+      <div class="reveal mb-10 flex items-center gap-6">
+        <h3 class="font-display text-2xl font-bold tracking-tight text-white md:text-4xl" data-i18n="camp.c1">Campaña Futbolera</h3>
+        <span class="h-px flex-1 bg-white/10"></span>
+      </div>
+
+      <div class="flex flex-col gap-6 md:flex-row md:items-start md:gap-8">
+        <figure class="reveal group relative overflow-hidden rounded-3xl border border-white/10 bg-coal" style="flex:1 1 0%">
+          <img src="./img/FUT-CUADRADA.webp" alt="Campaña Futbolera — formato feed 1:1" loading="lazy" class="block h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+          <figcaption class="pointer-events-none absolute bottom-5 left-5 rounded-full bg-ink/70 px-4 py-2 font-mono text-[10px] uppercase tracking-[.18em] text-zinc-300 backdrop-blur-md">Feed 1:1</figcaption>
+        </figure>
+        <figure class="reveal group relative overflow-hidden rounded-3xl border border-white/10 bg-coal" style="flex:0.5625 1 0%">
+          <img src="./img/FUT-STORIE.webp" alt="Campaña Futbolera — formato stories 9:16" loading="lazy" class="block h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+          <figcaption class="pointer-events-none absolute bottom-5 left-5 rounded-full bg-ink/70 px-4 py-2 font-mono text-[10px] uppercase tracking-[.18em] text-zinc-300 backdrop-blur-md">Stories 9:16</figcaption>
+        </figure>
+        <figure class="reveal group relative overflow-hidden rounded-3xl border border-white/10 bg-coal" style="flex:1.7778 1 0%">
+          <img src="./img/FUT-PMAX.webp" alt="Campaña Futbolera — formato Pmax 16:9" loading="lazy" class="block h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+          <figcaption class="pointer-events-none absolute bottom-5 left-5 rounded-full bg-ink/70 px-4 py-2 font-mono text-[10px] uppercase tracking-[.18em] text-zinc-300 backdrop-blur-md">Pmax 16:9</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- ── Campaña Back To ── -->
+    <div class="mb-28 md:mb-36">
+      <div class="reveal mb-10 flex items-center gap-6">
+        <h3 class="font-display text-2xl font-bold tracking-tight text-white md:text-4xl" data-i18n="camp.c2">Campaña Back To</h3>
+        <span class="h-px flex-1 bg-white/10"></span>
+      </div>
+
+      <div class="flex flex-col gap-6 md:flex-row md:items-start md:gap-8">
+        <figure class="reveal group relative overflow-hidden rounded-3xl border border-white/10 bg-coal" style="flex:1 1 0%">
+          <img src="./img/BTS-CUADRADA.webp" alt="Campaña Back To — formato feed 1:1" loading="lazy" class="block h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+          <figcaption class="pointer-events-none absolute bottom-5 left-5 rounded-full bg-ink/70 px-4 py-2 font-mono text-[10px] uppercase tracking-[.18em] text-zinc-300 backdrop-blur-md">Feed 1:1</figcaption>
+        </figure>
+        <figure class="reveal group relative overflow-hidden rounded-3xl border border-white/10 bg-coal" style="flex:0.5625 1 0%">
+          <img src="./img/BTS-STORIE.webp" alt="Campaña Back To — formato stories 9:16" loading="lazy" class="block h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+          <figcaption class="pointer-events-none absolute bottom-5 left-5 rounded-full bg-ink/70 px-4 py-2 font-mono text-[10px] uppercase tracking-[.18em] text-zinc-300 backdrop-blur-md">Stories 9:16</figcaption>
+        </figure>
+        <figure class="reveal group relative overflow-hidden rounded-3xl border border-white/10 bg-coal" style="flex:1.7778 1 0%">
+          <img src="./img/BTS-PMAX.webp" alt="Campaña Back To — formato Pmax 16:9" loading="lazy" class="block h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+          <figcaption class="pointer-events-none absolute bottom-5 left-5 rounded-full bg-ink/70 px-4 py-2 font-mono text-[10px] uppercase tracking-[.18em] text-zinc-300 backdrop-blur-md">Pmax 16:9</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- ── Mockups en redes ── -->
+    <div class="border-t border-white/10 pt-16 md:pt-20">
+      <div class="reveal mb-10 grid gap-6 md:grid-cols-12 md:gap-16">
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-5">
+            <h3 class="font-display text-xl font-bold uppercase tracking-[.1em] text-white md:text-2xl" data-i18n="camp.mockups">En redes</h3>
+            <span class="h-px flex-1 bg-white/10 md:hidden"></span>
+            <span class="font-mono text-[11px] text-zinc-600">06</span>
+          </div>
+        </div>
+        <p class="text-[17px] leading-relaxed text-zinc-400 md:col-span-7" data-i18n="camp.redes">
+          Así es como se ven las campañas dentro de las plataformas correspondientes.
+        </p>
+      </div>
+
+      <!-- Banners 16:9 -->
+      <div class="mb-6 grid gap-6 md:mb-8 md:grid-cols-2 md:gap-8">
+        <figure class="reveal group relative overflow-hidden rounded-3xl border border-white/10 bg-coal">
+          <img src="./img/BANNER-MESA.webp" alt="Banner de campaña — mesa" loading="lazy" class="block h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+          <figcaption class="pointer-events-none absolute bottom-5 left-5 rounded-full bg-ink/70 px-4 py-2 font-mono text-[10px] uppercase tracking-[.18em] text-zinc-300 backdrop-blur-md">Banner 16:9</figcaption>
+        </figure>
+        <figure class="reveal group relative overflow-hidden rounded-3xl border border-white/10 bg-coal">
+          <img src="./img/BANNER-PUF.webp" alt="Banner de campaña — puf" loading="lazy" class="block h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+          <figcaption class="pointer-events-none absolute bottom-5 left-5 rounded-full bg-ink/70 px-4 py-2 font-mono text-[10px] uppercase tracking-[.18em] text-zinc-300 backdrop-blur-md">Banner 16:9</figcaption>
+        </figure>
+      </div>
+
+      <!-- Feed y stories -->
+      <div class="flex flex-col gap-6 md:flex-row md:items-start md:gap-8">
+        <figure class="reveal group relative overflow-hidden rounded-3xl border border-white/10 bg-coal" style="flex:0.8 1 0%">
+          <img src="./img/FACEBOOCK-FEED.jpg" alt="Publicación de campaña en el feed de Facebook" loading="lazy" class="block h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+          <figcaption class="pointer-events-none absolute bottom-5 left-5 rounded-full bg-ink/70 px-4 py-2 font-mono text-[10px] uppercase tracking-[.18em] text-zinc-300 backdrop-blur-md">Facebook 4:5</figcaption>
+        </figure>
+        <figure class="reveal group relative overflow-hidden rounded-3xl border border-white/10 bg-coal" style="flex:0.5625 1 0%">
+          <img src="./img/INSTA-FEED.jpg" alt="Publicación de campaña en el feed de Instagram" loading="lazy" class="block h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+          <figcaption class="pointer-events-none absolute bottom-5 left-5 rounded-full bg-ink/70 px-4 py-2 font-mono text-[10px] uppercase tracking-[.18em] text-zinc-300 backdrop-blur-md">Instagram 9:16</figcaption>
+        </figure>
+        <figure class="reveal group relative overflow-hidden rounded-3xl border border-white/10 bg-coal" style="flex:0.5625 1 0%">
+          <img src="./img/INSTA-STORIE-1.jpg" alt="Story de campaña en Instagram" loading="lazy" class="block h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+          <figcaption class="pointer-events-none absolute bottom-5 left-5 rounded-full bg-ink/70 px-4 py-2 font-mono text-[10px] uppercase tracking-[.18em] text-zinc-300 backdrop-blur-md">Stories 9:16</figcaption>
+        </figure>
+        <figure class="reveal group relative overflow-hidden rounded-3xl border border-white/10 bg-coal" style="flex:0.5625 1 0%">
+          <img src="./img/INSTA-STORIE-2.jpg" alt="Story de campaña en Instagram" loading="lazy" class="block h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+          <figcaption class="pointer-events-none absolute bottom-5 left-5 rounded-full bg-ink/70 px-4 py-2 font-mono text-[10px] uppercase tracking-[.18em] text-zinc-300 backdrop-blur-md">Stories 9:16</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer id="contact" class="px-6 pb-14 pt-24 md:px-12 md:pt-36">
+  <div class="mx-auto max-w-[1400px]">
+
+    <div class="reveal border-t border-white/10 pt-16 md:pt-24">
+      <h2 class="font-display font-extrabold tracking-tightest text-white" style="font-size:clamp(2.6rem,8vw,7rem); line-height:.9;" data-i18n="foot.title">
+        ¿Creamos algo<br />juntos?
+      </h2>
+
+      <div class="mt-14 flex flex-wrap items-center gap-4">
+        <a href="mailto:martinezmarquezagustin@gmail.com" class="btn-line">
+          <span data-i18n="foot.mail">Correo</span>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+
+        <a href="https://www.linkedin.com/in/agustin-martinez-marquez-38b090273" target="_blank" rel="noopener noreferrer" class="btn-line">
+          <span>LinkedIn</span>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+
+        <a href="https://wa.me/525560401395" target="_blank" rel="noopener noreferrer" class="btn-line">
+          <span data-i18n="foot.wa">Escríbeme</span>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+      </div>
+
+      <p class="mt-10 font-mono text-sm text-zinc-500">martinezmarquezagustin@gmail.com</p>
+    </div>
+
+    <div class="mt-24 flex flex-col gap-4 border-t border-white/10 pt-8 font-mono text-[11px] uppercase tracking-[.18em] text-zinc-600 md:flex-row md:items-center md:justify-between">
+      <span>© 2026 Agustín Martínez</span>
+      <span data-i18n="foot.loc">Guadalajara, MX | Híbrido/Remoto</span>
+      <a href="#top" class="transition-colors hover:text-accent" data-i18n="foot.top">Volver arriba ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ═══ 1. IDIOMA ES / EN ═══ */
+const dict = {
+  es: {
+    'nav.shorts':'Formatos Cortos', 'nav.campaigns':'Campañas', 'nav.contact':'Contacto',
+    'hero.kicker':'Portafolio',
+    'hero.role':'Motion Designer y Content Creator',
+    'hero.loc':'Guadalajara | Híbrido/Remoto',
+    'hero.bio':'Motion Designer y creador de contenido con 3+ años en campañas end-to-end —foto, video, motion, edición— para marcas B2B y consumo. +14K seguidores gestionados · IA generativa integrada.',
+    'hero.cta':'Ver Proyectos',
+    'hero.lang':'Switch to English',
+
+    'p1.title':'Valla Móvil',
+    'p1.desc':'Para este proyecto el reto principal era llamar la atención de cualquier persona en tan solo un par de segundos o, por el contrario, lograr que las personas recordaran a la marca. La resolución fue crear animaciones con un gran flujo de movimiento, sonidos que las acompañaran y voz en off, logrando de esta manera una animación dinámica, fácil de recordar y visualmente llamativa.',
+    'v.mg1':'Valla Móvil | Campaña Back To',
+    'v.mg2':'Valla Móvil | Campaña Futbolera',
+
+    'p2.title':'Día de Muertos',
+    'p2.desc':'Creé una animación que usamos dentro de redes sociales como micro comerciales pautados, donde la finalidad era estar acorde con la temporalidad, buscando un público que quisiera cambiar su silla de oficina desgastada por una nueva. La resolución: una animación sencilla y fluida, creada usando software tradicional junto con inteligencia artificial.',
+    'v.mg3':'Micro Comercial | Día de Muertos',
+
+    'p3.title':'Comprar en Remate',
+    'p3.desc':'Creé una animación donde el mensaje debía ser claro y fácil de seguir, ya que la finalidad era guiar a las personas en su proceso de compra dentro de la página web, visto desde una pantalla de celular. La resolución: una animación visualmente atractiva, fácil de entender y sin elementos que distraigan o entorpezcan el mensaje principal.',
+    'v.mg4':'Animación | Cómo comprar en Remate',
+
+    'p4.title':'Sillas Nuevas',
+    'p4.desc':'Creé esta animación donde el foco de toda la composición eran las sillas, buscando que estas tuvieran un movimiento fluido y constante.',
+    'v.mg5':'Animación | Sillas Nuevas',
+
+    'shorts.title':'Formatos<br />Cortos',
+    'tt.desc':'Seleccioné estos TikToks porque son una actividad que ejecuto mes con mes, participando en la idea, la grabación y la edición. Pueden estar hechos 100% con recursos reales o, como es el caso de «Goles de Remate», 100% con IA.',
+    'rl.desc':'Seleccioné estos reels porque son actividades más específicas o de procesos un poco más largos. Los dos primeros fueron grabados y editados a lo largo de los días del evento «Expo Mueble 2026», que se realiza en Guadalajara. Los otros dos son proyectos que se piden con un enfoque más hacia ventas.',
+    'v.rl1':'Recap Expo Mueble 2026',
+    'v.rl2':'Reel Expo Mueble 2026',
+
+    'camp.title':'Campañas<br />Integrales',
+    'camp.desc':'Gracias a que la marca lo permite, siempre buscamos que las campañas cobren vida con una temporalidad festiva o un trend del momento, y que lo que más sobresalga sean los productos que se quieren mostrar, logrando de esta manera piezas que transmiten lo que es la marca de una manera única.',
+    'camp.redes':'Así es como se ven las campañas dentro de las plataformas correspondientes.',
+    'camp.c1':'Campaña Futbolera',
+    'camp.c2':'Campaña Back To',
+    'camp.mockups':'En redes',
+
+    'foot.title':'¿Creamos algo<br />juntos?',
+    'foot.mail':'Correo',
+    'foot.wa':'Escríbeme',
+    'foot.loc':'Guadalajara, MX | Híbrido/Remoto',
+    'foot.top':'Volver arriba ↑',
+
+    'doc.title':'Agustín Martínez — Motion Designer & Content Creator',
+    'toggle':'EN'
+  },
+
+  en: {
+    'nav.shorts':'Short Form', 'nav.campaigns':'Campaigns', 'nav.contact':'Contact',
+    'hero.kicker':'Portfolio',
+    'hero.role':'Motion Designer & Content Creator',
+    'hero.loc':'Guadalajara | Hybrid/Remote',
+    'hero.bio':'Motion designer and content creator with 3+ years running end-to-end campaigns —photo, video, motion, editing— for B2B and consumer brands. 14K+ followers managed · generative AI built into the workflow.',
+    'hero.cta':'View Work',
+    'hero.lang':'Cambiar a Español',
+
+    'p1.title':'Mobile Billboard',
+    'p1.desc':'The main challenge here was catching anyone\'s attention in just a couple of seconds, or otherwise making sure people remembered the brand. The answer was to build animations with a strong flow of movement, sound design to match and a voice-over — landing on something dynamic, easy to remember and visually striking.',
+    'v.mg1':'Mobile Billboard | Back To Campaign',
+    'v.mg2':'Mobile Billboard | Football Campaign',
+
+    'p2.title':'Day of the Dead',
+    'p2.desc':'I built an animation we ran on social as paid micro-commercials, tied to the season and aimed at people ready to replace a worn-out office chair with a new one. The answer was a simple, fluid animation made with traditional software alongside generative AI.',
+    'v.mg3':'Micro-commercial | Day of the Dead',
+
+    'p3.title':'Buying at Remate',
+    'p3.desc':'The message here had to be clear and easy to follow, since the goal was guiding people through the purchase flow on the website as seen from a phone screen. The answer was a visually appealing animation, easy to understand, with nothing to distract from the main message.',
+    'v.mg4':'Animation | How to buy at Remate',
+
+    'p4.title':'New Chairs',
+    'p4.desc':'In this animation the chairs were the focus of the whole composition, built around keeping the movement fluid and constant.',
+    'v.mg5':'Animation | New Chairs',
+
+    'shorts.title':'Short<br />Form',
+    'tt.desc':'I picked these TikToks because they\'re a monthly part of my work — I take part in the idea, the shoot and the edit. Some are made entirely with real footage; others, like "Goles de Remate", are made 100% with AI.',
+    'rl.desc':'I picked these reels because they cover more specific work or longer processes. The first two were shot and edited across the days of Expo Mueble 2026, held in Guadalajara. The other two are projects briefed with a sales-driven focus.',
+    'v.rl1':'Expo Mueble 2026 Recap',
+    'v.rl2':'Expo Mueble 2026 Reel',
+
+    'camp.title':'End-to-End<br />Campaigns',
+    'camp.desc':'Whenever the brand allows it, we look for ways to bring the campaign to life — a seasonal hook, a current trend — while keeping the products themselves front and centre, so each piece carries the brand in its own way.',
+    'camp.redes':'This is how the campaigns look on each platform.',
+    'camp.c1':'Football Campaign',
+    'camp.c2':'Back To Campaign',
+    'camp.mockups':'On social',
+
+    'foot.title':'Let\'s make<br />something.',
+    'foot.mail':'Email',
+    'foot.wa':'Message me',
+    'foot.loc':'Guadalajara, MX | Hybrid/Remote',
+    'foot.top':'Back to top ↑',
+
+    'doc.title':'Agustín Martínez — Motion Designer & Content Creator',
+    'toggle':'ES'
+  }
+};
+
+let lang = 'es';
+
+function setLang(next){
+  lang = next;
+  const t = dict[lang];
+  document.documentElement.lang = lang;
+  document.title = t['doc.title'];
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const value = t[el.dataset.i18n];
+    if (value === undefined) return;
+    if (value.includes('<')) el.innerHTML = value; else el.textContent = value;
+  });
+
+  document.querySelectorAll('[data-lang-label]').forEach(el => el.textContent = t['toggle']);
+}
+
+document.querySelectorAll('[data-lang-toggle]').forEach(btn => {
+  btn.addEventListener('click', () => setLang(lang === 'es' ? 'en' : 'es'));
+});
+
+/* ═══ 2. REVEAL AL HACER SCROLL ═══ */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (!entry.isIntersecting) return;
+    setTimeout(() => entry.target.classList.add('is-in'), Math.min(i * 70, 280));
+    revealObserver.unobserve(entry.target);
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ═══ 3. CARGA DIFERIDA DE LOS IFRAMES DE VIMEO ═══ */
+const videoObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const frame = entry.target;
+    if (frame.dataset.src) { frame.src = frame.dataset.src; delete frame.dataset.src; }
+    videoObserver.unobserve(frame);
+  });
+}, { rootMargin: '500px 0px' });
+
+document.querySelectorAll('iframe[data-src]').forEach(f => videoObserver.observe(f));
+
+/* ═══ 4. RESPALDO DE EXTENSIÓN DE IMAGEN ═══
+   Si un archivo no existe con la extensión escrita (.webp / .jpg / .jpeg / .png),
+   se prueban las demás automáticamente antes de darlo por perdido.          */
+const EXT = ['.webp', '.jpg', '.jpeg', '.png'];
+
+document.querySelectorAll('img[src^="./img/"]').forEach(img => {
+  const retry = function(){
+    const dot  = this.src.lastIndexOf('.');
+    const base = this.src.slice(0, dot);
+    const cur  = this.src.slice(dot).toLowerCase();
+    let tried  = Number(this.dataset.tried || 0);
+
+    while (tried < EXT.length && EXT[tried] === cur) tried++;
+    if (tried >= EXT.length) return;
+
+    this.dataset.tried = tried + 1;
+    this.src = base + EXT[tried];
+  };
+
+  img.addEventListener('error', retry);
+
+  /* Por si la imagen ya falló antes de registrar el listener */
+  if (img.complete && img.naturalWidth === 0) retry.call(img);
+});
+
+/* ═══ 5. MENÚ SUPERIOR ═══ */
+const header    = document.getElementById('siteHeader');
+const menuBtn   = document.getElementById('menuBtn');
+const menuPanel = document.getElementById('menuPanel');
+
+function closeMenu(){
+  menuBtn.classList.remove('is-open');
+  menuPanel.classList.remove('is-open');
+  menuBtn.setAttribute('aria-expanded', 'false');
+}
+
+menuBtn.addEventListener('click', () => {
+  const open = menuPanel.classList.toggle('is-open');
+  menuBtn.classList.toggle('is-open', open);
+  menuBtn.setAttribute('aria-expanded', String(open));
+});
+
+/* El menú se compacta en cuanto la página empieza a bajar */
+let lastScrolled = null;
+function onScroll(){
+  const scrolled = window.scrollY > 40;
+  if (scrolled === lastScrolled) return;
+  lastScrolled = scrolled;
+  header.classList.toggle('is-scrolled', scrolled);
+  if (!scrolled) closeMenu();
+}
+
+window.addEventListener('scroll', onScroll, { passive:true });
+onScroll();
+
+/* Enlace activo en naranja + cierre del panel al navegar */
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', closeMenu);
+});
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+document.addEventListener('click', e => {
+  if (!menuPanel.classList.contains('is-open')) return;
+  if (menuBtn.contains(e.target) || menuPanel.contains(e.target)) return;
+  closeMenu();
+});
+
+</script>
+</body>
+</html>
